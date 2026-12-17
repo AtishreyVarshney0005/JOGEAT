@@ -39,6 +39,28 @@ export default function App() {
         else link.removeAttribute("aria-current");
       });
       window.scrollTo(0, 0);
+
+      const headings = [...document.querySelectorAll(
+        "#why h2, #menu h2, #track h2, #seven h2"
+      )];
+      if (!("IntersectionObserver" in window)) {
+        headings.forEach((heading) => heading.classList.add("heading-in-view"));
+        return;
+      }
+
+      const headingObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("heading-in-view");
+          headingObserver.unobserve(entry.target);
+        });
+      }, {
+        rootMargin: "0px 0px -25% 0px",
+        threshold: 0.35,
+      });
+      headings.forEach((heading) => headingObserver.observe(heading));
+
+      return () => headingObserver.disconnect();
     }
   }, [route]);
 
