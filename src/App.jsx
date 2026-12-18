@@ -79,6 +79,52 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const videos = [...document.querySelectorAll(".why-video-frame video")];
+    if (!videos.length) return;
+
+    const loadVideo = (video) => {
+      const sources = [...video.querySelectorAll("source[data-src]")];
+      sources.forEach((source) => {
+        source.src = source.dataset.src;
+        source.removeAttribute("data-src");
+      });
+      if (sources.length) video.load();
+    };
+
+    if (!("IntersectionObserver" in window)) {
+      videos.forEach(loadVideo);
+      return () => videos.forEach((video) => video.pause());
+    }
+
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target;
+        if (!entry.isIntersecting) {
+          video.pause();
+          return;
+        }
+
+        loadVideo(video);
+        if (video.querySelector("source[src]") && video.paused) {
+          video.play().catch((error) => {
+            if (error.name !== "AbortError") {
+              console.warn("Unable to resume the visible showcase video.", error);
+            }
+          });
+        }
+      });
+    }, {
+      rootMargin: "200px 0px",
+    });
+
+    videos.forEach((video) => videoObserver.observe(video));
+    return () => {
+      videoObserver.disconnect();
+      videos.forEach((video) => video.pause());
+    };
+  }, [route]);
+
+  useEffect(() => {
     document.querySelectorAll(".route-hero").forEach((hero) => {
       const ownerSection = hero.closest("[data-spa-section]");
       const isCurrentPageHero =
@@ -163,10 +209,7 @@ export default function App() {
       });
     };
 
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      || window.matchMedia("(max-width: 620px), (pointer: coarse)").matches
-    ) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       segments.forEach((segment, index) => {
         segment.textContent = headlines[0][index];
       });
@@ -441,6 +484,13 @@ export default function App() {
       navLinks.forEach((link) => link.removeEventListener("click", selectNavLink));
       navigation?.querySelectorAll(".mobile-enquire").forEach((link) => link.removeEventListener("click", closeMenu));
       window.__jogEatFrameCancel?.();
+      window.__jogEatCarouselCancel?.();
+      window.__jogEatMenuObserverDisconnect?.();
+      window.__jogEatMenuResizeCleanup?.();
+      window.__jogEatFrameCancel = null;
+      window.__jogEatCarouselCancel = null;
+      window.__jogEatMenuObserverDisconnect = null;
+      window.__jogEatMenuResizeCleanup = null;
         script.remove();
       };
     };

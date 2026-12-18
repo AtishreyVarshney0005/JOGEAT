@@ -1,6 +1,6 @@
 import logoUrl from "../../assets/logo.webp";
-import biteImageUrl from "../../assets/7-bite-banner.jpg";
-import contactImageUrl from "../../assets/img-2.webp";
+import biteImageUrl from "../../assets/optimized/7-bite-banner.webp";
+import contactImageUrl from "../../assets/optimized/img-2.webp";
 import { heroMeals } from "../data/heroMeals.js";
 
 export function withReferenceLayout(markup) {
@@ -56,7 +56,7 @@ export function withReferenceLayout(markup) {
           <div class="hero-features"><span><b>◉</b>100% Natural</span><span><b>✚</b>Fitness Focused</span><span><b>♟</b>Community Driven</span><span><b>☺</b>Better You</span></div>
         </div>
         <div class="hero-showcase">
-          <div class="hero-image-ring"><img id="hero-meal-image" src="${heroMeals[0].image}" alt="${heroMeals[0].name}"></div>
+          <div class="hero-image-ring"><img id="hero-meal-image" src="${heroMeals[0].image}" alt="${heroMeals[0].name}" width="1536" height="1024" fetchpriority="high" decoding="async"></div>
           <button id="hero-prev" class="hero-arrow hero-arrow-left" type="button" aria-label="Previous meal">‹</button>
           <button id="hero-next" class="hero-arrow hero-arrow-right" type="button" aria-label="Next meal">›</button>
           <div class="hero-meal-card"><strong id="hero-meal-name">${heroMeals[0].name}</strong><span id="hero-meal-detail">${heroMeals[0].detail}</span></div>
@@ -74,7 +74,7 @@ export function withReferenceLayout(markup) {
         <div class="bulk-accent-2" aria-hidden="true"></div>
         <div class="bulk-inner">
           <div class="bulk-media">
-            <img src="${contactImageUrl}" alt="Kinnow bulk breakfast boxes">
+            <img src="${contactImageUrl}" alt="Kinnow bulk breakfast boxes" width="1940" height="1293" loading="lazy" decoding="async">
           </div>
           <div class="bulk-copy">
             <h2 id="bulk-heading">Need more Quantity?</h2>
@@ -95,7 +95,7 @@ export function withReferenceLayout(markup) {
     <div class="wrap bite-shell">
       <div class="bite-visual">
         <span class="bite-badge">Coming Soon</span>
-        <img src="${biteImageUrl}" alt="Fresh healthy breakfast bowl">
+        <img src="${biteImageUrl}" alt="Fresh healthy breakfast bowl" width="2052" height="766" loading="lazy" decoding="async">
       </div>
       <div class="bite-copy">
         <span class="bite-kicker">Coming Soon</span>

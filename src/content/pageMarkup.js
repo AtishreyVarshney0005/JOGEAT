@@ -11,7 +11,6 @@ export const pageMarkup = `
 <title>Jog & Eat</title>
 <meta name="claude:search" content="Landing page for Jog &amp; Eat, a healthy breakfast subscription in Bangalore for housing societies, athletes, gym-goers and busy people. Animated 3D menu carousel, a Coming Soon 7 Bite section and an enquiry form.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;1,800&family=Figtree:wght@400;500;700&display=swap">
 <style>
 /* Layout: hero with live 3D dish switcher, menu cards with dishes popping out, plans, coming-soon 7 slots, order builder. Single white theme by request. */
 :root{--bg:#fff;--ink:#0f3d17;--muted:#52695a;--leaf:#3f8f16;--lime:#86c515;--mist:#eff9e1;--line:#d9efc0;
@@ -139,20 +138,20 @@ img.photo{object-fit:cover;border-radius:50%}
 <h2>Why <em class="l">choose us</em></h2>
 <div class="why-video-showcase" aria-label="Healthy mornings for every lifestyle">
 <article class="why-video-row">
-<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline preload="metadata" loading="lazy" aria-hidden="true"><source src="${societiesVp9Url}" type='video/webm; codecs="vp9, opus"'><source src="${societiesVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
+<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline preload="none" aria-hidden="true"><source data-src="${societiesVp9Url}" type='video/webm; codecs="vp9, opus"'><source data-src="${societiesVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
 <div class="why-video-copy"><span class="why-video-kicker">For communities</span><h3>Better mornings, shared together</h3><p>Bring fresh, balanced breakfasts closer to your community and make nourishing starts easier for neighbors and families.</p></div>
 </article>
 <article class="why-video-row">
 <div class="why-video-copy"><span class="why-video-kicker">For active days</span><h3>Fuel your next milestone</h3><p>Wholesome meals help athletes stay fueled through training and keep a balanced recovery routine within reach.</p></div>
-<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline preload="metadata" loading="lazy" aria-hidden="true"><source src="${athletesVp9Url}" type='video/webm; codecs="vp9, opus"'><source src="${athletesVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
+<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline preload="none" aria-hidden="true"><source data-src="${athletesVp9Url}" type='video/webm; codecs="vp9, opus"'><source data-src="${athletesVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
 </article>
 <article class="why-video-row">
-<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline preload="metadata" loading="lazy" aria-hidden="true"><source src="${gymVp9Url}" type='video/webm; codecs="vp9, opus"'><source src="${gymVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
+<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline preload="none" aria-hidden="true"><source data-src="${gymVp9Url}" type='video/webm; codecs="vp9, opus"'><source data-src="${gymVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
 <div class="why-video-copy"><span class="why-video-kicker">For training routines</span><h3>Nourish every rep</h3><p>Make everyday nutrition simpler with satisfying, protein-conscious choices that fit alongside your gym routine.</p></div>
 </article>
 <article class="why-video-row">
 <div class="why-video-copy"><span class="why-video-kicker">For busy mornings</span><h3>A better start, without the rush</h3><p>A ready-to-enjoy, balanced breakfast keeps good food close and leaves more time for everything else in your day.</p></div>
-<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline preload="metadata" loading="lazy" aria-hidden="true"><source src="${busyPeopleVp9Url}" type='video/webm; codecs="vp9, opus"'><source src="${busyPeopleVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
+<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline preload="none" aria-hidden="true"><source data-src="${busyPeopleVp9Url}" type='video/webm; codecs="vp9, opus"'><source data-src="${busyPeopleVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
 </article>
 </div>
 <div class="badges"><span class="soon">Balanced breakfast concept</span><span class="soon">Coconut milk based</span><span class="soon">Monthly subscription</span></div>

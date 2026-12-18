@@ -1,12 +1,12 @@
-import chocolateOatsUrl from "../../assets/crousel/1-chocolate-banana-oats.webp";
-import nutsOatsUrl from "../../assets/crousel/2-nuts-seeds-oats.webp";
-import peanutOatsUrl from "../../assets/crousel/3-peanut-butter-oats.webp";
-import greenSmoothieUrl from "../../assets/crousel/4-green-smoothie.webp";
-import juiceUrl from "../../assets/crousel/5-beetroot-carrot-apple-juice.webp";
-import ragiShakeUrl from "../../assets/crousel/6-ragi-shake.webp";
-import chocolateShakeUrl from "../../assets/crousel/7-chocolate-shake.webp";
-import paneerSaladUrl from "../../assets/crousel/8-paneer-salad.webp";
-import sproutsSaladUrl from "../../assets/crousel/9-sprouts-salad.webp";
+const chocolateOatsUrl = "/hero-chocolate-oats-DA9-cqH5.webp";
+import nutsOatsUrl from "../../assets/optimized/2-nuts-seeds-oats.webp";
+import peanutOatsUrl from "../../assets/optimized/3-peanut-butter-oats.webp";
+import greenSmoothieUrl from "../../assets/optimized/4-green-smoothie.webp";
+import juiceUrl from "../../assets/optimized/5-beetroot-carrot-apple-juice.webp";
+import ragiShakeUrl from "../../assets/optimized/6-ragi-shake.webp";
+import chocolateShakeUrl from "../../assets/optimized/7-chocolate-shake.webp";
+import paneerSaladUrl from "../../assets/optimized/8-paneer-salad.webp";
+import sproutsSaladUrl from "../../assets/optimized/9-sprouts-salad.webp";
 
 export const heroMeals = [
   { image: chocolateOatsUrl, name: "Chocolate Banana Oats", detail: "Oats · 320 kcal" },

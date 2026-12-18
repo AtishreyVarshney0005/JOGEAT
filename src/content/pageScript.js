@@ -100,11 +100,13 @@ function choose(i){idx=(i+menu.length)%menu.length;elapsed=0;const m=menu[idx];w
 function label(){$('#play').textContent=playing?'Pause':'Play';vsync()}
 $$('.bar').forEach((b,i)=>b.onclick=()=>choose(i));
 $('#play').onclick=()=>{playing=!playing;if(playing)still=false;label()};
-choose(0);label();
+if(legacyHeroVisible){choose(0);label()}
+if(legacyHeroVisible){
 requestAnimationFrame(function tick(now){const dt=last==null?0:Math.min(now-last,100);last=now;
  if(playing){elapsed+=dt;if(elapsed>=D())choose(idx+1)}
  fills[idx].style.transform=\`scaleX(\${still&&!playing?1:elapsed/D()})\`;
  window.frame3d&&frame3d(elapsed,dt,still);requestAnimationFrame(tick)});
+}
 
 
 const items=[
@@ -122,17 +124,27 @@ const menuImageFiles=[
 '2-abc-juice.webp','3-chia-pudding.webp','4-paneer-salad.webp','5-chickpeas-salad.webp','6-peri-peri-salad.webp',
 '7-mediterranean-salad.webp','1-italian-salad.webp'];
 const cf=$('#cf');
-cf.innerHTML=items.map((m,i)=>\`<button class="cd" type="button" aria-label="\${m[0]}"><div class="menu-card-image"><img src="\${PHOTOS[menuImageFiles[i]]}" alt="" loading="lazy"></div><div class="menu-card-overlay"><small>\${m[2]}</small><b>\${m[0]}</b>\${m[1]?\`<span>\${m[1]}</span>\`:''}</div></button>\`).join('');
+cf.innerHTML=items.map((m,i)=>\`<button class="cd" type="button" aria-label="\${m[0]}"><div class="menu-card-image"><img data-src="\${PHOTOS[menuImageFiles[i]]}" alt="" loading="lazy" decoding="async"></div><div class="menu-card-overlay"><small>\${m[2]}</small><b>\${m[0]}</b>\${m[1]?\`<span>\${m[1]}</span>\`:''}</div></button>\`).join('');
 const cds=$$('.cd');let ci=0,cp=!calm,ct=0;
-function place(){const w=cf.clientWidth,gap=w<600?120:210,n=items.length;cds.forEach((c,i)=>{let d=((i-ci)%n+n)%n;if(d>n/2)d-=n;const a=Math.abs(d);c.style.transform=\`translateX(\${d*gap}px) translateZ(\${-a*110}px) rotateY(\${-Math.sign(d)*Math.min(a,3)*28}deg)\`;c.style.zIndex=50-a;c.style.opacity=a>3?0:1-a*.2;c.style.pointerEvents=a>3?'none':'auto';c.classList.toggle('on',d==0);c.tabIndex=a>3?-1:0})}
+const menuSection=$('#menu');let menuVisible=false;
+function place(){const w=cf.clientWidth,gap=w<600?120:210,n=items.length;cds.forEach((c,i)=>{let d=((i-ci)%n+n)%n;if(d>n/2)d-=n;const a=Math.abs(d);const image=c.querySelector('img[data-src]');if(menuVisible&&a<=3&&image){image.src=image.dataset.src;image.removeAttribute('data-src')}c.style.transform=\`translateX(\${d*gap}px) translateZ(\${-a*110}px) rotateY(\${-Math.sign(d)*Math.min(a,3)*28}deg)\`;c.style.zIndex=50-a;c.style.opacity=a>3?0:1-a*.2;c.style.pointerEvents=a>3?'none':'auto';c.classList.toggle('on',d==0);c.tabIndex=a>3?-1:0})}
 const go=d=>{ci=(ci+d+items.length)%items.length;ct=0;place()};
 cds.forEach((c,i)=>c.onclick=()=>{let d=i-ci;if(d>items.length/2)d-=items.length;if(d<-items.length/2)d+=items.length;go(d)});
 $('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);
 const updateCarouselControl=()=>{$('#pp').textContent=cp?'Pause':'Play';$('#pp').setAttribute('aria-label',\`\${cp?'Pause':'Play'} menu carousel\`)};
 $('#pp').onclick=()=>{cp=!cp;updateCarouselControl()};updateCarouselControl();
 cf.onmouseenter=()=>ct=-1e9;cf.onmouseleave=()=>ct=0;
-setInterval(()=>{if(cp&&ct>-1e8&&++ct>=2)go(1)},1300);
-addEventListener('resize',place);place();
+const carouselTimer=setInterval(()=>{if(menuVisible&&cp&&ct>-1e8&&++ct>=2)go(1)},1300);
+window.__jogEatCarouselCancel=()=>clearInterval(carouselTimer);
+const resizeCarousel=()=>place();
+addEventListener('resize',resizeCarousel);
+window.__jogEatMenuResizeCleanup=()=>removeEventListener('resize',resizeCarousel);
+if('IntersectionObserver' in window){
+ const menuObserver=new IntersectionObserver(entries=>{menuVisible=entries[0].isIntersecting;if(menuVisible)place()},{rootMargin:'200px 0px'});
+ menuObserver.observe(menuSection);
+ window.__jogEatMenuObserverDisconnect=()=>menuObserver.disconnect();
+}else menuVisible=true;
+place();
 const nut=[[320,10],[380,14],[290,8],[280,12],[320,16],[340,7],[300,11],[330,15],[420,28],[310,12],[220,7],[250,7],[230,5],[360,8],[280,7],[290,16],[350,12],[260,9],[220,6],[210,5],[170,4],[90,1],[60,2],[140,1],[110,2],[200,4],[260,18],[240,11],[220,9],[250,8],[230,7]];
 $('#ti').innerHTML=items.map((m,i)=>\`<option value="\${i}">\${m[0]} (\${nut[i][0]} kcal, \${nut[i][1]} g)</option>\`).join('')+'<option value="d">Dates with nuts (120 kcal, 3 g)</option>';
 let lg=[];const num=id=>Math.max(0,+$(id).value||0);
