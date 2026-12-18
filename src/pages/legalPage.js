@@ -1,7 +1,7 @@
 export function getRoute() {
   if (window.location.hash === "#privacy-policy") return "privacy";
   if (window.location.hash === "#terms-and-conditions") return "terms";
-  const sectionRoutes = ["home", "why", "menu", "track", "seven", "join"];
+  const sectionRoutes = ["home", "why", "menu", "track", "seven", "faq", "join"];
   const hash = window.location.hash.slice(1);
   return sectionRoutes.includes(hash) ? hash : "home";
 }

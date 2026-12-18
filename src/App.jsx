@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import logoUrl from "../assets/logo.webp";
 import { pageMarkup } from "./content/pageMarkup.js";
 import { pageScript } from "./content/pageScript.js";
@@ -8,6 +8,66 @@ import { getRoute, getLegalPageMarkup } from "./pages/legalPage.js";
 import "./styles.css";
 
 let pageScriptCleanup = null;
+const menuPhotos = Object.fromEntries(
+  Object.entries(import.meta.glob("../assets/Menu/*.webp", {
+    eager: true,
+    import: "default",
+  })).map(([path, url]) => [path.split("/").pop(), url])
+);
+
+function animateHeadingTyping(heading) {
+  if (
+    !heading.matches("#why h2, #menu h2, #track h2, #faq h2")
+    || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+
+  const originalMarkup = heading.dataset.typingMarkup || heading.innerHTML;
+  heading.dataset.typingMarkup = originalMarkup;
+  heading.innerHTML = originalMarkup;
+  heading.setAttribute("aria-label", heading.textContent.replace(/\s+/g, " ").trim());
+
+  const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+  const textParts = textNodes.map((textNode) => ({
+    textNode,
+    parts: textNode.textContent.split(/(\s+)/),
+  }));
+  const characterCount = textParts.reduce(
+    (count, { parts }) => count + parts.reduce(
+      (partCount, part) => partCount + (/^\s+$/.test(part) ? 0 : Array.from(part).length),
+      0
+    ),
+    0
+  );
+  const characterDuration = 2000 / Math.max(characterCount, 1);
+  let characterIndex = 0;
+
+  textParts.forEach(({ textNode, parts }) => {
+    const fragment = document.createDocumentFragment();
+    parts.forEach((part) => {
+      if (/^\s+$/.test(part)) {
+        fragment.append(document.createTextNode(part));
+        return;
+      }
+
+      Array.from(part).forEach((character) => {
+        const span = document.createElement("span");
+        span.className = "typing-char";
+        span.setAttribute("aria-hidden", "true");
+        span.textContent = character;
+        span.style.animationDelay = `${characterIndex * characterDuration}ms`;
+        span.style.animationDuration = `${characterDuration}ms`;
+        fragment.append(span);
+        characterIndex += 1;
+      });
+    });
+    textNode.replaceWith(fragment);
+  });
+}
 
 export default function App() {
   const [route, setRoute] = useState(getRoute);
@@ -19,12 +79,23 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    document.querySelectorAll(".route-hero").forEach((hero) => {
+      const ownerSection = hero.closest("[data-spa-section]");
+      const isCurrentPageHero =
+        route !== "home" && ownerSection?.dataset.spaSection === route;
+      hero.classList.toggle("route-hero-visible", isCurrentPageHero);
+    });
+  }, [route]);
+
+  useEffect(() => {
     document.title = route === "privacy"
       ? "Privacy Policy | Jog & Eat"
       : route === "terms"
         ? "Terms & Conditions | Jog & Eat"
-        : "Jog & Eat";
-    const sectionRoutes = ["home", "why", "menu", "track", "seven", "join"];
+        : route === "faq"
+          ? "FAQ | Jog & Eat"
+          : "Jog & Eat";
+    const sectionRoutes = ["home", "why", "menu", "track", "seven", "faq", "join"];
     if (sectionRoutes.includes(route)) {
       document.querySelectorAll("[data-spa-section]").forEach((section) => {
         section.classList.toggle(
@@ -41,10 +112,13 @@ export default function App() {
       window.scrollTo(0, 0);
 
       const headings = [...document.querySelectorAll(
-        "#why h2, #menu h2, #track h2, #seven h2"
+        "#why h2, #menu h2, #track h2, #seven h2, #faq h2"
       )];
       if (!("IntersectionObserver" in window)) {
-        headings.forEach((heading) => heading.classList.add("heading-in-view"));
+        headings.forEach((heading) => {
+          heading.classList.add("heading-in-view");
+          animateHeadingTyping(heading);
+        });
         return;
       }
 
@@ -52,16 +126,191 @@ export default function App() {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           entry.target.classList.add("heading-in-view");
+          animateHeadingTyping(entry.target);
           headingObserver.unobserve(entry.target);
         });
       }, {
-        rootMargin: "0px 0px -25% 0px",
-        threshold: 0.35,
+        rootMargin: "0px",
+        threshold: 0.9,
       });
       headings.forEach((heading) => headingObserver.observe(heading));
 
       return () => headingObserver.disconnect();
     }
+  }, [route]);
+
+  useEffect(() => {
+    if (route !== "home") return;
+
+    const title = document.querySelector("#home-hero-title");
+    const segments = [
+      document.querySelector("#home-hero-lead"),
+      document.querySelector("#home-hero-line-two"),
+      document.querySelector("#home-hero-line-three"),
+    ];
+    if (!title || segments.some((segment) => !segment)) return;
+
+    const headlines = [
+      ["Fuel Your Morning.", "Eat Healthy.", "Live Better."],
+      ["Start Fresh.", "Eat Clean.", "Feel Amazing."],
+      ["Choose Healthy.", "Eat Fresh.", "Live Happy."],
+      ["Power Your Day.", "Eat Smart.", "Stay Strong."],
+      ["Fresh Food.", "Better Choices.", "Brighter Life."],
+    ];
+    const setCurrentSegment = (index) => {
+      segments.forEach((segment, segmentIndex) => {
+        segment.classList.toggle("hero-typing-current", segmentIndex === index);
+      });
+    };
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      segments.forEach((segment, index) => {
+        segment.textContent = headlines[0][index];
+      });
+      title.setAttribute("aria-label", headlines[0].join(" "));
+      setCurrentSegment(-1);
+      return;
+    }
+
+    let headlineIndex = 0;
+    let segmentIndex = 0;
+    let characterIndex = 0;
+    let timer;
+
+    const typeNextCharacter = () => {
+      const currentHeadline = headlines[headlineIndex];
+      if (segmentIndex >= currentHeadline.length) {
+        segmentIndex = currentHeadline.length - 1;
+        setCurrentSegment(segmentIndex);
+        timer = window.setTimeout(deletePreviousHeadline, 2000);
+        return;
+      }
+
+      const characters = Array.from(currentHeadline[segmentIndex]);
+      if (characterIndex >= characters.length) {
+        segmentIndex += 1;
+        characterIndex = 0;
+        typeNextCharacter();
+        return;
+      }
+
+      setCurrentSegment(segmentIndex);
+      segments[segmentIndex].textContent += characters[characterIndex];
+      characterIndex += 1;
+      timer = window.setTimeout(typeNextCharacter, 55);
+    };
+
+    const deletePreviousHeadline = () => {
+      if (segmentIndex < 0) {
+        headlineIndex = (headlineIndex + 1) % headlines.length;
+        title.setAttribute("aria-label", headlines[headlineIndex].join(" "));
+        segmentIndex = 0;
+        characterIndex = 0;
+        typeNextCharacter();
+        return;
+      }
+
+      setCurrentSegment(segmentIndex);
+      const characters = Array.from(segments[segmentIndex].textContent);
+      if (characters.length === 0) {
+        segmentIndex -= 1;
+        deletePreviousHeadline();
+        return;
+      }
+
+      segments[segmentIndex].textContent = characters.slice(0, -1).join("");
+      timer = window.setTimeout(deletePreviousHeadline, 30);
+    };
+
+    segments.forEach((segment) => {
+      segment.textContent = "";
+    });
+    title.setAttribute("aria-label", headlines[headlineIndex].join(" "));
+    setCurrentSegment(0);
+    typeNextCharacter();
+
+    return () => window.clearTimeout(timer);
+  }, [route]);
+
+  useEffect(() => {
+    const bulkSection = document.querySelector(".bulk-section");
+    if (!bulkSection) return;
+
+    if (!("IntersectionObserver" in window)) {
+      bulkSection.classList.add("bulk-in-view");
+      return;
+    }
+
+    const bulkObserver = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      bulkSection.classList.add("bulk-in-view");
+      bulkObserver.unobserve(bulkSection);
+    }, {
+      threshold: 0.15,
+    });
+    bulkObserver.observe(bulkSection);
+
+    return () => bulkObserver.disconnect();
+  }, [route]);
+
+  useEffect(() => {
+    const elements = [...document.querySelectorAll(
+      "#why.spa-active h2, #why.spa-active .lead, #why.spa-active .wc,"
+      + " #why.spa-active .why-video-row,"
+      + " #menu.spa-active h2, #track.spa-active h2,"
+      + " #seven.spa-active .bite-copy, #seven.spa-active .bite-benefits,"
+      + " #join.spa-active .contact-hero-copy, #join.spa-active .contact-hero-aside,"
+      + " #join.spa-active .contact-info, #join.spa-active .contact-form-panel"
+    )];
+    if (!elements.length) return;
+
+    elements.forEach((element, index) => {
+      element.classList.add("scroll-reveal-ready");
+      element.style.setProperty("--scroll-reveal-delay", `${Math.min(index, 5) * 70}ms`);
+    });
+    const resetReveal = () => {
+      elements.forEach((element) => {
+        element.classList.remove("scroll-reveal-ready", "scroll-reveal-in-view");
+        element.style.removeProperty("--scroll-reveal-delay");
+      });
+    };
+
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((element) => element.classList.add("scroll-reveal-in-view"));
+      return resetReveal;
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("scroll-reveal-in-view");
+        revealObserver.unobserve(entry.target);
+      });
+    }, {
+      rootMargin: "0px 0px -12% 0px",
+      threshold: 0.12,
+    });
+    elements.forEach((element) => revealObserver.observe(element));
+
+    return () => {
+      revealObserver.disconnect();
+      resetReveal();
+    };
+  }, [route]);
+
+  useEffect(() => {
+    const button = document.querySelector("[data-contact-scroll]");
+    const form = document.querySelector("#contact-form");
+    if (!button || !form) return;
+
+    const scrollToForm = () => form.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+      block: "start",
+    });
+    button.addEventListener("click", scrollToForm);
+    return () => button.removeEventListener("click", scrollToForm);
   }, [route]);
 
   useEffect(() => {
@@ -100,6 +349,7 @@ export default function App() {
       window.__jogEatFrameCancel?.();
       const script = document.createElement("script");
       const scriptText = pageScript
+        .replace("const PHOTOS={};", `const PHOTOS=${JSON.stringify(menuPhotos)};`)
         .replace("requestAnimationFrame(function tick(now){", "let jogFrameId;function tick(now){")
         .replace(
           "requestAnimationFrame(tick)});",
@@ -147,7 +397,9 @@ export default function App() {
       dot.addEventListener("click", handler);
       return { dot, handler };
     });
-    const heroTimer = window.setInterval(showNext, 4500);
+    const heroTimer = route === "home"
+      ? window.setInterval(showNext, 2000)
+      : null;
 
     const menuToggle = document.querySelector(".menu-toggle");
     const navigation = document.querySelector(".nav-links");
@@ -177,7 +429,7 @@ export default function App() {
     navigation?.querySelectorAll(".mobile-enquire").forEach((link) => link.addEventListener("click", closeMenu));
 
       pageScriptCleanup = () => {
-      window.clearInterval(heroTimer);
+      if (heroTimer !== null) window.clearInterval(heroTimer);
       window.clearTimeout(heroImageTimer);
       heroPrev?.removeEventListener("click", showPrevious);
       heroNext?.removeEventListener("click", showNext);

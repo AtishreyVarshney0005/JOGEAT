@@ -1,3 +1,12 @@
+import athletesVp8Url from "../../assets/Why Us/Atheletes-vp8.webm";
+import athletesVp9Url from "../../assets/Why Us/Atheletes.webm";
+import busyPeopleVp8Url from "../../assets/Why Us/Busy people-vp8.webm";
+import busyPeopleVp9Url from "../../assets/Why Us/Busy people.webm";
+import gymVp8Url from "../../assets/Why Us/Gym-vp8.webm";
+import gymVp9Url from "../../assets/Why Us/Gym.webm";
+import societiesVp8Url from "../../assets/Why Us/Societies-vp8.webm";
+import societiesVp9Url from "../../assets/Why Us/Societies.webm";
+
 export const pageMarkup = `
 <title>Jog & Eat</title>
 <meta name="claude:search" content="Landing page for Jog &amp; Eat, a healthy breakfast subscription in Bangalore for housing societies, athletes, gym-goers and busy people. Animated 3D menu carousel, a Coming Soon 7 Bite section and an enquiry form.">
@@ -128,21 +137,32 @@ img.photo{object-fit:cover;border-radius:50%}
 </div>
 <section id="why" class="wrap">
 <h2>Why <em class="l">choose us</em></h2>
-<p class="lead">Jog &amp; Eat started for the people who need a good morning most. Fresh, balanced breakfasts, delivered or picked up on your routine.</p>
-<div class="why">
-<div class="wc"><div class="e">Ã°Å¸ÂËœÃ¯Â¸Â</div><h3>Societies</h3><p>We began with apartment communities: one tidy morning drop for a whole society.</p></div>
-<div class="wc"><div class="e">Ã°Å¸ÂÆ’</div><h3>Athletes</h3><p>Clean fuel before and after training, built around steady energy and recovery.</p></div>
-<div class="wc"><div class="e">Ã°Å¸Ââ€¹Ã¯Â¸Â</div><h3>Gym people</h3><p>Protein-minded bowls, shakes and toasts that fit your gym plan.</p></div>
-<div class="wc"><div class="e">Ã¢ÂÂ°</div><h3>Busy people</h3><p>No cooking, no skipping breakfast. Grab it and go.</p></div>
+<div class="why-video-showcase" aria-label="Healthy mornings for every lifestyle">
+<article class="why-video-row">
+<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline preload="metadata" loading="lazy" aria-hidden="true"><source src="${societiesVp9Url}" type='video/webm; codecs="vp9, opus"'><source src="${societiesVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
+<div class="why-video-copy"><span class="why-video-kicker">For communities</span><h3>Better mornings, shared together</h3><p>Bring fresh, balanced breakfasts closer to your community and make nourishing starts easier for neighbors and families.</p></div>
+</article>
+<article class="why-video-row">
+<div class="why-video-copy"><span class="why-video-kicker">For active days</span><h3>Fuel your next milestone</h3><p>Wholesome meals help athletes stay fueled through training and keep a balanced recovery routine within reach.</p></div>
+<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline preload="metadata" loading="lazy" aria-hidden="true"><source src="${athletesVp9Url}" type='video/webm; codecs="vp9, opus"'><source src="${athletesVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
+</article>
+<article class="why-video-row">
+<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline preload="metadata" loading="lazy" aria-hidden="true"><source src="${gymVp9Url}" type='video/webm; codecs="vp9, opus"'><source src="${gymVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
+<div class="why-video-copy"><span class="why-video-kicker">For training routines</span><h3>Nourish every rep</h3><p>Make everyday nutrition simpler with satisfying, protein-conscious choices that fit alongside your gym routine.</p></div>
+</article>
+<article class="why-video-row">
+<div class="why-video-copy"><span class="why-video-kicker">For busy mornings</span><h3>A better start, without the rush</h3><p>A ready-to-enjoy, balanced breakfast keeps good food close and leaves more time for everything else in your day.</p></div>
+<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline preload="metadata" loading="lazy" aria-hidden="true"><source src="${busyPeopleVp9Url}" type='video/webm; codecs="vp9, opus"'><source src="${busyPeopleVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
+</article>
 </div>
 <div class="badges"><span class="soon">Balanced breakfast concept</span><span class="soon">Coconut milk based</span><span class="soon">Monthly subscription</span></div>
 </section>
 <section id="menu" class="band"><div class="wrap">
 <h2>Our <em class="l">menu</em></h2>
-<p class="lead">Oats, toasts, smoothies, juices and salads. It turns by itself, or use the arrows.</p>
+<p class="lead">Browse our oats, toasts, smoothies, juices, and salads. The carousel moves automatically—use the arrows to explore.</p>
 <div class="cf" id="cf" aria-roledescription="carousel"></div>
-<div class="ctl"><button class="pick" id="pv" type="button" aria-label="Previous">Ã¢â€”â‚¬</button><button class="pick" id="pp" type="button">Pause</button><button class="pick" id="nx" type="button" aria-label="Next">Ã¢â€“Â¶</button></div>
-<p style="text-align:center;margin-top:18px"><span class="soon">Complimentary</span> Dates with nuts, with every order</p>
+<div class="ctl"><button class="pick" id="pv" type="button" aria-label="Previous menu item">&larr;</button><button class="pick" id="pp" type="button" aria-label="Pause menu carousel">Pause</button><button class="pick" id="nx" type="button" aria-label="Next menu item">&rarr;</button></div>
+<p style="text-align:center;margin-top:18px"><span class="soon">Complimentary</span> nut-stuffed dates with every order.</p>
 </div></section>
 <section id="track" class="wrap">
 <h2>Calorie &amp; protein <em class="l">tracker</em></h2>
@@ -163,6 +183,29 @@ img.photo{object-fit:cover;border-radius:50%}
 <div class="dots" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></div>
 <a class="btn" href="#join">Notify me</a>
 </div></div></section>
+<section id="faq" class="faq-section" aria-labelledby="faq-heading">
+<div class="faq-inner">
+<h2 id="faq-heading">Frequently Asked <em class="l">Questions</em></h2>
+<p class="lead">Everything you need to know about our meals, subscriptions and delivery.</p>
+<div class="faq-list" id="faq-list">
+<details class="faq-item"><summary>How does the daily subscription model work?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>Our subscription puts your healthy eating routine on autopilot. Once subscribed via the Jog &amp; Eat app, you will receive your selected meals daily without having to place recurring orders manually. You pay for the exact number of days you subscribe for and can choose any duration from 1 to 180 days. Your plan is fully flexible, allowing you to skip or swap meals at any time.</p></div></details>
+<details class="faq-item"><summary>What does “No meal repeats” mean?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>To avoid palate fatigue, we run a rotating menu of over 50 fresh, nutrient-rich meals like smoothie bowls, overnight soaked oats, chia puddings, gourmet toasts and many more. This ensures you never have to eat the same meal twice during a standard monthly plan cycle.</p></div></details>
+<details class="faq-item"><summary>How do I swap a meal if I don’t want tomorrow’s menu option?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>Swapping is simple and fast. Open the Jog &amp; Eat app, navigate to the “My Meals” tab, tap “Swap” on the order card, and select from the available swap options for that day. Please make swaps before the 11:00 PM cut-off time the night before.</p></div></details>
+<details class="faq-item"><summary>How do I skip a delivery?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>If you’re heading out, eating out, or want to skip a day, tap the “Skip” button on your upcoming meal card in the app. Your subscription day rolls over automatically so you don’t lose any money or order. Please submit your skip before the 11:00 PM cut-off time the night before.</p></div></details>
+<details class="faq-item"><summary>What is the cut-off time for skips and swaps?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>To ensure freshness and avoid food wastage, the cut-off time for skips and swaps is 11:00 PM on the night before your scheduled delivery.</p></div></details>
+<details class="faq-item"><summary>Can I pause my subscription when going on vacation?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>Instead of pausing, you can skip your meals for the days you are away. If you run out of skips, you can request additional skips by reaching out to our support team.</p></div></details>
+<details class="faq-item"><summary>Where do you deliver in Bangalore?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>We currently serve the following areas in Bangalore:</p><ul><li>HSR Layout</li><li>Koramangala</li><li>BTM Layout</li><li>JP Nagar &amp; Jayanagar (select parts)</li><li>Bellandur, Kasavanahalli, Kudlu Gate, and Haralur</li></ul><p>We are constantly expanding our micro-kitchen network to cover more sectors in Bangalore.</p></div></details>
+<details class="faq-item"><summary>What delivery slots are available?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>We offer multiple preferred 1-hour breakfast delivery slots from 5:00 AM to 10:00 AM. You can choose and update your slot inside the app.</p></div></details>
+<details class="faq-item"><summary>Is there a delivery fee?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>All subscription orders come with 100% free delivery inside our service zones. The price you see is the price you pay, with no hidden service fees, delivery charges, or convenience fees.</p></div></details>
+<details class="faq-item"><summary>Can I update my delivery address or slot details?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>Yes. You can update your delivery address and slot details directly from the app. Please save any changes before the 11:00 PM cut-off time the night before.</p></div></details>
+<details class="faq-item"><summary>Are your meals pre-cooked, frozen, or reheated?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>Never. We do not use frozen meals or central commercial kitchens that pre-package food days in advance. All Jog &amp; Eat breakfast bowls are prepared fresh in our hyperlocal micro-kitchens, serving a tight 2km radius. This ensures maximum nutritional integrity and no compromise on taste.</p></div></details>
+<details class="faq-item"><summary>How large are the portion sizes?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>Jog &amp; Eat serves full, generous portions. Our average meal bowl is 500ml+ of nutrition-rich food, designed to keep you satiated and energized through your meetings and commutes without needing mid-morning snacks.</p></div></details>
+<details class="faq-item"><summary>How do you guarantee quality and trust?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>Trust is built on clarity and quality. Our full macros and ingredients list shows every ingredient and the exact calorie and macronutrient breakdown in-app before you order, with no hidden junk or chemical preservatives. We use premium, fresh ingredients sourced locally and prepare meals fresh every morning in our local kitchens.</p></div></details>
+<details class="faq-item"><summary>Can I customize meals for dietary preferences or allergies?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>You can select lactose-free, dairy-free, and gluten-free options inside the app during setup. If you have specific food allergies or custom requests, mention them in the additional notes section so our kitchen team can review your needs.</p></div></details>
+<details class="faq-item"><summary>Do your meals contain artificial preservatives?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>Because we prepare and deliver meals in real time, we do not use artificial chemical preservatives, artificial colors, or additives. We use fresh ingredients sourced locally.</p></div></details>
+</div>
+</div>
+</section>
 <section id="join" class="wrap">
 <h2>Send us an <em class="l">enquiry</em></h2>
 <p class="lead">Tell us who you are and we will get back with details for your morning.</p>

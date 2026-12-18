@@ -110,14 +110,24 @@ const items=[
 ['Chocolate Peanut Butter Smoothie','','Smoothie','🥤','shake'],['Yoghurt Ragi Porridge','','Smoothie','🥣','ragi'],['Vanilla Smoothie','','Smoothie','🍦'],['Banana Smoothie','','Smoothie','🍌'],['Carrot Smoothie','','Smoothie','🥕'],
 ['Amla Citrus Drink','','Juice','🍋','amla'],['Lemon Chia Seeds','','Juice','🍋'],['Coconut Milk','','Juice','🥥'],['ABC Juice','','Juice','🍎','abc'],['Pudding','Sometimes','Juice','🍮'],
 ['Paneer Salad','','Salad','🥗','paneer'],['Chickpeas Salad','','Salad','🥗'],['Peri Peri Salad','','Salad','🥗'],['Mediterranean Salad','','Salad','🥗'],['Italian Salad','','Salad','🥗']];
+const menuImageFiles=[
+'2-chocolate-oats.webp','3-peanut-butter-oats.webp','4-strawberry-oats.webp','5-chickpeas-multigrain-toast.webp',
+'6-paneer-toast.webp','7-avocado-smoothie-bowl.webp','8-spinach-curd-melt-toast.webp','1-japanese-egg-sando.webp',
+'2-chicken-keema-palak-roti.webp','1-peri-peri-sando.webp','2-millet-idly-mint-chutney.webp','3-millet-chia-pudding.webp',
+'4-cucumber-poha.webp','5-delicious-pancake.webp','6-zero-sugar-apple-pancake.webp','7-spinach-egg-toast.webp',
+'8-chocolate-peanut-smoothie.webp','3-yoghurt-ragi-porridge.webp','4-vanilla-smoothie.webp','5-banana-smoothie.webp',
+'6-carrot-smoothie.webp','7-amla-circuit-drink.webp','8-lemon-chia-seed-drink.webp','1-coconut-milk.webp',
+'2-abc-juice.webp','3-chia-pudding.webp','4-paneer-salad.webp','5-chickpeas-salad.webp','6-peri-peri-salad.webp',
+'7-mediterranean-salad.webp','1-italian-salad.webp'];
 const cf=$('#cf');
-cf.innerHTML=items.map((m,i)=>\`<button class="cd" type="button" aria-label="\${m[0]}"><small>\${m[2]}</small><div>\${window.pics&&m[4]?\`<img src="\${pics[m[4]]}" alt="">\`:\`<div class="pic">\${m[3]}</div>\`}</div><b>\${m[0]}</b><span>\${m[1]}</span></button>\`).join('');
+cf.innerHTML=items.map((m,i)=>\`<button class="cd" type="button" aria-label="\${m[0]}"><div class="menu-card-image"><img src="\${PHOTOS[menuImageFiles[i]]}" alt="" loading="lazy"></div><div class="menu-card-overlay"><small>\${m[2]}</small><b>\${m[0]}</b>\${m[1]?\`<span>\${m[1]}</span>\`:''}</div></button>\`).join('');
 const cds=$$('.cd');let ci=0,cp=!calm,ct=0;
 function place(){const w=cf.clientWidth,gap=w<600?120:210,n=items.length;cds.forEach((c,i)=>{let d=((i-ci)%n+n)%n;if(d>n/2)d-=n;const a=Math.abs(d);c.style.transform=\`translateX(\${d*gap}px) translateZ(\${-a*110}px) rotateY(\${-Math.sign(d)*Math.min(a,3)*28}deg)\`;c.style.zIndex=50-a;c.style.opacity=a>3?0:1-a*.2;c.style.pointerEvents=a>3?'none':'auto';c.classList.toggle('on',d==0);c.tabIndex=a>3?-1:0})}
 const go=d=>{ci=(ci+d+items.length)%items.length;ct=0;place()};
 cds.forEach((c,i)=>c.onclick=()=>{let d=i-ci;if(d>items.length/2)d-=items.length;if(d<-items.length/2)d+=items.length;go(d)});
 $('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);
-$('#pp').onclick=()=>{cp=!cp;$('#pp').textContent=cp?'Pause':'Play'};$('#pp').textContent=cp?'Pause':'Play';
+const updateCarouselControl=()=>{$('#pp').textContent=cp?'Pause':'Play';$('#pp').setAttribute('aria-label',\`\${cp?'Pause':'Play'} menu carousel\`)};
+$('#pp').onclick=()=>{cp=!cp;updateCarouselControl()};updateCarouselControl();
 cf.onmouseenter=()=>ct=-1e9;cf.onmouseleave=()=>ct=0;
 setInterval(()=>{if(cp&&ct>-1e8&&++ct>=2)go(1)},1300);
 addEventListener('resize',place);place();
