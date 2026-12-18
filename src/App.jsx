@@ -163,7 +163,10 @@ export default function App() {
       });
     };
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      || window.matchMedia("(max-width: 620px), (pointer: coarse)").matches
+    ) {
       segments.forEach((segment, index) => {
         segment.textContent = headlines[0][index];
       });

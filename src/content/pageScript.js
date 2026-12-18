@@ -21,6 +21,7 @@ const plans=[
 /* ---- 3D dishes ---- */
 let make=null,R=null;
 try{
+if(!$('#stage').closest('.hero-compat').hidden){
 const T=THREE;
 const M=(c,r=.5,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:r,side:T.DoubleSide},o));
 const add=(p,g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;p.add(o);return o};
@@ -84,11 +85,12 @@ window.frame3d=(ms,dt,still)=>{if(!cur)return;const t=ms/1000,n=cur.children.len
  if(drag==null){v*=.93;cur.rotation.y+=v+(still?0:dt*.00035)}
  const out=still?0:clamp((ms-3850)/350);cur.scale.setScalar(1-out*.35);cur.position.x=-out*out*5;
  C=cam(st.clientWidth/st.clientHeight,Math.max(8,8/(st.clientWidth/st.clientHeight))*(still?1:1.12-.12*clamp(t/3)));R.render(S,C)};
+}
 }catch(e){console.warn(e);$('#stage').style.display='none'}
 
 /* ---- page ---- */
 const img=(id,alt)=>PHOTOS[id]?\`<img class="photo" src="\${PHOTOS[id]}" alt="\${alt}">\`:window.pics?\`<img src="\${pics[id]}" alt="\${alt}">\`:'';
-const DUR=4200,VDUR=7900,hv=$('#hv'),D=()=>menu[idx][0]=='choco'?VDUR:DUR,vsync=()=>{const on=menu[idx][0]=='choco';hv.classList.toggle('on',on);$('#stage').style.visibility=on?'hidden':'visible';if(on&&playing&&!calm){hv.play().catch(()=>{})}else{hv.pause();if(on&&calm)hv.currentTime=7.2}};let idx=0,elapsed=0,last=null,playing=!calm,still=calm;
+const DUR=4200,VDUR=7900,hv=$('#hv'),legacyHeroVisible=!$('.hero-compat').hidden,D=()=>menu[idx][0]=='choco'?VDUR:DUR,vsync=()=>{if(!legacyHeroVisible)return;const on=menu[idx][0]=='choco';hv.classList.toggle('on',on);$('#stage').style.visibility=on?'hidden':'visible';if(on&&playing&&!calm){hv.play().catch(()=>{})}else{hv.pause();if(on&&calm)hv.currentTime=7.2}};let idx=0,elapsed=0,last=null,playing=!calm,still=calm;
 $('#bars').innerHTML=menu.map(m=>\`<button class="bar" type="button" aria-label="Show \${m[1]}"><span><i></i></span></button>\`).join('');
 const fills=$$('.bar i');
 function choose(i){idx=(i+menu.length)%menu.length;elapsed=0;const m=menu[idx];window.show&&show(m[0]);
