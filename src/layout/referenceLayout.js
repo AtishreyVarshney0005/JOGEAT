@@ -255,6 +255,9 @@ export function withReferenceLayout(markup) {
     </button>
   </nav></header>`;
   const footer = `<footer class="reference-footer">
+    <div class="footer-food-floats" aria-hidden="true">
+      ${heroMeals.map((meal, index) => `<img class="footer-food-float${index === 3 || index === 6 ? " footer-food-float-front" : ""}" src="${meal.image}" alt="" loading="lazy" decoding="async">`).join("")}
+    </div>
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a href="#home" aria-label="Jog & Eat home"><img src="${logoUrl}" alt="Jog & Eat"></a>

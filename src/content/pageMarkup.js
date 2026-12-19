@@ -138,20 +138,20 @@ img.photo{object-fit:cover;border-radius:50%}
 <h2>Why <em class="l">choose us</em></h2>
 <div class="why-video-showcase" aria-label="Healthy mornings for every lifestyle">
 <article class="why-video-row">
-<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline preload="none" aria-hidden="true"><source data-src="${societiesVp9Url}" type='video/webm; codecs="vp9, opus"'><source data-src="${societiesVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
+<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline disablepictureinpicture preload="none" aria-hidden="true"><source data-src="${societiesVp9Url}" type='video/webm; codecs="vp9, opus"'><source data-src="${societiesVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
 <div class="why-video-copy"><span class="why-video-kicker">For communities</span><h3>Better mornings, shared together</h3><p>Bring fresh, balanced breakfasts closer to your community and make nourishing starts easier for neighbors and families.</p></div>
 </article>
 <article class="why-video-row">
 <div class="why-video-copy"><span class="why-video-kicker">For active days</span><h3>Fuel your next milestone</h3><p>Wholesome meals help athletes stay fueled through training and keep a balanced recovery routine within reach.</p></div>
-<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline preload="none" aria-hidden="true"><source data-src="${athletesVp9Url}" type='video/webm; codecs="vp9, opus"'><source data-src="${athletesVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
+<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline disablepictureinpicture preload="none" aria-hidden="true"><source data-src="${athletesVp9Url}" type='video/webm; codecs="vp9, opus"'><source data-src="${athletesVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
 </article>
 <article class="why-video-row">
-<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline preload="none" aria-hidden="true"><source data-src="${gymVp9Url}" type='video/webm; codecs="vp9, opus"'><source data-src="${gymVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
+<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline disablepictureinpicture preload="none" aria-hidden="true"><source data-src="${gymVp9Url}" type='video/webm; codecs="vp9, opus"'><source data-src="${gymVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
 <div class="why-video-copy"><span class="why-video-kicker">For training routines</span><h3>Nourish every rep</h3><p>Make everyday nutrition simpler with satisfying, protein-conscious choices that fit alongside your gym routine.</p></div>
 </article>
 <article class="why-video-row">
 <div class="why-video-copy"><span class="why-video-kicker">For busy mornings</span><h3>A better start, without the rush</h3><p>A ready-to-enjoy, balanced breakfast keeps good food close and leaves more time for everything else in your day.</p></div>
-<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline preload="none" aria-hidden="true"><source data-src="${busyPeopleVp9Url}" type='video/webm; codecs="vp9, opus"'><source data-src="${busyPeopleVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
+<figure class="why-video-frame"><video width="848" height="480" autoplay loop muted playsinline disablepictureinpicture preload="none" aria-hidden="true"><source data-src="${busyPeopleVp9Url}" type='video/webm; codecs="vp9, opus"'><source data-src="${busyPeopleVp8Url}" type='video/webm; codecs="vp8"'></video></figure>
 </article>
 </div>
 <div class="badges"><span class="soon">Balanced breakfast concept</span><span class="soon">Coconut milk based</span><span class="soon">Monthly subscription</span></div>
