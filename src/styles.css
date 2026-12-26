@@ -198,11 +198,21 @@ img.photo{object-fit:cover;border-radius:50%}
   display: flex;
   align-items: center;
   flex-shrink: 0;
+  height: 70px;
+  max-width: 210px;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, .72);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(0, 59, 18, .16);
+  overflow: hidden;
 }
 .brand img {
+  display: block;
   height: 58px;
-  width: auto;
-  mix-blend-mode: multiply;
+  width: 190px;
+  max-width: 100%;
+  mix-blend-mode: normal;
   object-fit: contain;
 }
 .nav-links {
@@ -847,7 +857,8 @@ img.photo{object-fit:cover;border-radius:50%}
 
 @media (max-width: 980px) {
   .site-header { height: 72px; }
-  .brand img { height: 52px; }
+  .brand { height: 60px; max-width: 190px; }
+  .brand img { height: 50px; width: 170px; }
   .menu-toggle { display: block; }
   .nav-links {
     position: absolute;
@@ -884,7 +895,8 @@ img.photo{object-fit:cover;border-radius:50%}
 
 @media (max-width: 620px) {
   .site-header { height: 64px; }
-  .brand img { height: 46px; }
+  .brand { height: 54px; max-width: 170px; padding-inline: 8px; border-radius: 12px; }
+  .brand img { height: 44px; width: 150px; }
   .nav-shell { padding-block: 5px; }
   .nav-links { top: 64px; }
   .reference-footer { margin-top: 46px; }
@@ -1833,27 +1845,28 @@ form.contact-form {
   border-radius: 18px;
   background: #fff;
   box-shadow: 0 10px 24px rgba(15,61,23,.06);
-  transition: border-color .2s ease, box-shadow .2s ease;
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
-.faq-item[open] {
+.faq-item.is-open {
+  background: #eff8df;
   border-color: #9dcf5b;
   box-shadow: 0 14px 30px rgba(15,61,23,.1);
 }
-.faq-item summary {
+.faq-question {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
+  width: 100%;
   padding: 20px 22px;
+  border: 0;
+  background: transparent;
   color: #0f3d17;
   cursor: pointer;
   font: 700 16px/1.45 var(--d);
-  list-style: none;
+  text-align: left;
 }
-.faq-item summary::-webkit-details-marker {
-  display: none;
-}
-.faq-item summary:focus-visible {
+.faq-question:focus-visible {
   outline: 3px solid #86c515;
   outline-offset: -4px;
   border-radius: 16px;
@@ -1868,16 +1881,25 @@ form.contact-form {
   background: #eff9e1;
   color: #3f8f16;
   font: 600 22px/1 var(--b);
-  transition: transform .2s ease, background .2s ease;
+  transition: background .2s ease;
 }
-.faq-item[open] .faq-icon {
-  transform: rotate(45deg);
+.faq-icon::before {
+  content: "+";
+}
+.faq-item.is-open .faq-icon {
   background: #dff0bd;
 }
+.faq-item.is-open .faq-icon::before {
+  content: "\2212";
+}
 .faq-answer {
+  overflow: hidden;
   padding: 0 22px 20px;
   color: #52695a;
   line-height: 1.7;
+}
+.faq-answer[hidden] {
+  display: none;
 }
 .faq-answer p {
   margin: 0;
@@ -1900,7 +1922,7 @@ form.contact-form {
     gap: 10px;
     margin-top: 24px;
   }
-  .faq-item summary {
+  .faq-question {
     padding: 16px;
     font-size: 15px;
   }
@@ -2536,4 +2558,425 @@ form.contact-form {
   .hero-copy h1 {
     min-height: 5.1em;
   }
+}
+
+/* Jog & Eat gradient theme */
+:root {
+  --brand-gradient: linear-gradient(
+    90deg,
+    #003B12,
+    #238B16,
+    #8ACB00
+  );
+  --ink: #003b12;
+  --leaf: #238b16;
+  --lime: #8acb00;
+  --line: #b8dd72;
+  --mist: #eff8df;
+}
+
+.site-header {
+  background: var(--brand-gradient) !important;
+  border-bottom-color: rgba(255, 255, 255, .18);
+  box-shadow: 0 6px 20px rgba(0, 59, 18, .22);
+}
+
+.nav-link {
+  color: #fff;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: #efffc8;
+}
+.nav-link::after {
+  background: #8acb00;
+}
+.nav-link.faq-nav-link {
+  border-color: rgba(255, 255, 255, .42);
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+}
+.nav-link.faq-nav-link:hover,
+.nav-link.faq-nav-link.active {
+  background: #fff;
+  color: #003b12;
+}
+.seven-link span {
+  background: #8acb00;
+  color: #003b12;
+}
+.menu-toggle span {
+  background: #fff;
+}
+.enquire-button,
+.btn:not(.alt),
+.bite-button,
+.footer-cta a,
+.contact-hero-button,
+.sum .btn,
+.chips input:checked + span,
+.pick[aria-pressed="true"],
+.hero-primary {
+  background: var(--brand-gradient) !important;
+  color: #fff !important;
+  border-color: transparent;
+}
+.btn:not(.alt),
+.enquire-button,
+.bite-button,
+.footer-cta a,
+.contact-hero-button,
+.hero-primary {
+  box-shadow: 0 8px 22px rgba(0, 59, 18, .24);
+}
+.btn.alt {
+  border-color: #238b16;
+  color: #003b12 !important;
+}
+
+.reference-footer,
+.contact-hero {
+  background: var(--brand-gradient);
+}
+.footer-cta-inner {
+  background: var(--brand-gradient);
+  border-color: rgba(255, 255, 255, .24);
+}
+.footer-cta span,
+.footer-cta h3,
+.footer-cta a {
+  color: #fff;
+}
+.footer-cta a {
+  border: 1px solid rgba(255, 255, 255, .28);
+}
+.footer-cta a b {
+  color: #003b12;
+}
+
+.plan.on,
+.chips input:checked + span,
+.pick[aria-pressed="true"],
+.cd.on,
+.bite.on {
+  border-color: #238b16;
+}
+.track i,
+.bar i,
+.mq,
+.soon {
+  background: var(--brand-gradient);
+}
+.track i.over {
+  background: linear-gradient(#f59a62, #d2561c);
+}
+
+/* Polished page backgrounds */
+body {
+  background:
+    radial-gradient(circle at 8% 12%, rgba(138, 203, 0, .055), transparent 24rem),
+    radial-gradient(circle at 92% 34%, rgba(35, 139, 22, .045), transparent 28rem),
+    #fff;
+}
+
+.hero-reference {
+  background:
+    radial-gradient(circle at 14% 18%, rgba(138, 203, 0, .16), transparent 18rem),
+    radial-gradient(circle at 88% 72%, rgba(35, 139, 22, .10), transparent 22rem),
+    linear-gradient(135deg, #fbfdf7 0%, #fff 52%, #eef7df 100%);
+}
+.hero-reference::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(35, 139, 22, .10) 1.25px, transparent 1.25px),
+    radial-gradient(circle, rgba(138, 203, 0, .10) 1px, transparent 1px);
+  background-position: 0 0, 18px 18px;
+  background-size: 36px 36px;
+  mask-image: linear-gradient(90deg, #000 0%, transparent 82%);
+  opacity: .32;
+  pointer-events: none;
+}
+.hero-eyebrow {
+  border-color: rgba(35, 139, 22, .16);
+  background: rgba(255, 255, 255, .88);
+  box-shadow: 0 12px 32px rgba(35, 139, 22, .10);
+}
+.hero-copy h1 em,
+em.l {
+  background: var(--brand-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.hero-image-ring {
+  background:
+    radial-gradient(circle at 38% 28%, #fff 0 24%, #eef8d8 58%, #cfe9a0 100%);
+  box-shadow:
+    0 36px 70px -38px rgba(0, 59, 18, .55),
+    inset 0 0 0 12px rgba(255, 255, 255, .46);
+}
+
+#why.spa-section {
+  background:
+    radial-gradient(circle at 8% 28%, rgba(138, 203, 0, .07), transparent 20rem),
+    radial-gradient(circle at 92% 74%, rgba(35, 139, 22, .06), transparent 24rem),
+    linear-gradient(180deg, #fff 0%, #f8fbf2 100%);
+}
+.why-video-frame,
+.item,
+.plan,
+.tk > div,
+.wc,
+.cs {
+  border-color: rgba(35, 139, 22, .16);
+  box-shadow: 0 24px 48px -32px rgba(0, 59, 18, .38);
+}
+.why-video-frame {
+  background: linear-gradient(145deg, #fff 0%, #edf7dc 100%);
+}
+
+#menu.spa-section,
+.bite-section,
+.faq-section {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(138, 203, 0, .10), transparent 22rem),
+    radial-gradient(circle at 88% 82%, rgba(35, 139, 22, .07), transparent 24rem),
+    linear-gradient(135deg, #f7fbef 0%, #fff 48%, #edf7dc 100%);
+}
+
+#track.spa-section {
+  background:
+    radial-gradient(circle at 92% 18%, rgba(138, 203, 0, .08), transparent 20rem),
+    #fff;
+}
+.tk > div {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, .96), rgba(242, 248, 230, .96));
+}
+.track {
+  background: #dcebc5;
+}
+
+.poster {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(138, 203, 0, .18), transparent 26rem),
+    linear-gradient(145deg, #fff 0%, #f4f9ea 100%);
+}
+.cs {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, .96), rgba(237, 247, 220, .96));
+}
+
+.faq-section,
+#faq.spa-section {
+  background:
+    radial-gradient(circle at 10% 18%, rgba(138, 203, 0, .10), transparent 24rem),
+    radial-gradient(circle at 90% 82%, rgba(35, 139, 22, .07), transparent 22rem),
+    linear-gradient(135deg, #f7fbef 0%, #fff 52%, #edf7dc 100%);
+}
+.faq-item {
+  border-color: rgba(35, 139, 22, .13);
+  box-shadow: 0 12px 30px rgba(0, 59, 18, .055);
+}
+.faq-item.is-open {
+  border-color: rgba(35, 139, 22, .34);
+  box-shadow: 0 18px 38px rgba(0, 59, 18, .10);
+}
+
+.reference-footer {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(138, 203, 0, .12), transparent 26rem),
+    linear-gradient(90deg, #003b12, #12611a, #238b16);
+}
+.footer-cta-inner {
+  background:
+    linear-gradient(110deg, rgba(248, 253, 238, .98), rgba(205, 232, 136, .98));
+  color: #003b12;
+}
+.footer-cta-inner h3,
+.footer-cta-inner span {
+  color: #003b12;
+}
+
+.plan,
+.item,
+.wc,
+.tk > div,
+.cd,
+.bite,
+.faq-item {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@media (max-width: 820px) {
+  .hero-reference {
+    background:
+      radial-gradient(circle at 50% 15%, rgba(138, 203, 0, .13), transparent 18rem),
+      linear-gradient(145deg, #fbfdf7 0%, #fff 58%, #eef7df 100%);
+  }
+}
+
+.brand img {
+  width: auto;
+}
+@media (max-width: 980px) {
+  .brand {
+    height: 60px;
+    padding: 3px 8px;
+  }
+  .brand img {
+    height: 50px;
+  }
+}
+@media (max-width: 620px) {
+  .brand {
+    height: 54px;
+    padding: 3px 6px;
+  }
+  .brand img {
+    height: 44px;
+  }
+}
+
+.hero-copy > p,
+.hero-features {
+  color: #003b12;
+}
+.hero-features {
+  font-weight: 600;
+}
+
+#join.spa-section {
+  padding-bottom: 96px;
+}
+#join.spa-section::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 150px;
+  background: linear-gradient(180deg, transparent, #003b12);
+  pointer-events: none;
+}
+#faq.spa-section {
+  padding: 0 0 76px;
+  background-color: #f7f8f3;
+}
+#faq .faq-inner {
+  max-width: 860px;
+  padding: clamp(44px, 6vw, 72px) 20px 0;
+}
+#faq-heading {
+  color: #003b12;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-style: normal;
+  letter-spacing: -.03em;
+}
+#faq-heading em {
+  position: relative;
+  display: inline-block;
+  padding-bottom: .12em;
+}
+#faq-heading em::after {
+  position: absolute;
+  right: 2%;
+  bottom: -.06em;
+  left: 2%;
+  height: .16em;
+  border-bottom: 4px solid #8acb00;
+  border-radius: 50%;
+  content: "";
+  transform: rotate(-1.5deg);
+}
+#faq .lead {
+  color: #53665b;
+}
+#faq .faq-list {
+  gap: 14px;
+}
+#faq .faq-item {
+  border-color: #dbe7d2;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(0, 59, 18, .055);
+}
+#faq .faq-item.is-open {
+  border-color: #b7d88e;
+  background: #eff8df;
+}
+#faq .faq-question {
+  color: #143d20;
+}
+#faq .faq-icon {
+  background: #f1f5ec;
+}
+#faq .faq-answer {
+  color: #4d6253;
+}
+@media (max-width: 560px) {
+  #faq.spa-section {
+    padding-bottom: 56px;
+  }
+  #faq .faq-inner {
+    padding: 40px 18px 0;
+  }
+  #faq .faq-list {
+    gap: 10px;
+  }
+}
+.reference-footer {
+  margin-top: 0;
+  border-top: 1px solid rgba(168, 219, 72, .24);
+}
+
+#home.spa-section {
+  --section-background-image: url("/section-food.jpg");
+}
+#why.spa-section {
+  --section-background-image: url("/section-fitness.jpg");
+}
+#menu.spa-section {
+  --section-background-image: url("/section-salad.jpg");
+}
+#track.spa-section {
+  --section-background-image: url("/section-smoothie.jpg");
+}
+#seven.spa-section {
+  --section-background-image: url("/section-food-detail.jpg");
+}
+#faq.spa-section {
+  --section-background-image: url("/section-fitness-detail.jpg");
+}
+#join.spa-section {
+  --section-background-image: url("/section-smoothie-detail.jpg");
+}
+#home.spa-section,
+#why.spa-section,
+#menu.spa-section,
+#track.spa-section,
+#seven.spa-section,
+#faq.spa-section,
+#join.spa-section {
+  background-color: #f7f8f3;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .62), rgba(255, 255, 255, .62)),
+    var(--section-background-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+#why .route-hero,
+#menu .route-hero,
+#track .route-hero,
+#seven .route-hero,
+#faq .route-hero,
+#join .route-hero {
+  background-image:
+    linear-gradient(rgba(0, 59, 18, .72), rgba(0, 59, 18, .5)),
+    var(--section-background-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }

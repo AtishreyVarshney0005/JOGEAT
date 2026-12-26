@@ -17,12 +17,42 @@ const plans=[
 {n:'Weight Loss',p:3499,c:'sprouts',m:['Sprouts Salad','Amla Citrus Blast','ABC Juice']},
 {n:'Balanced Meal',p:3999,c:'nuts',m:['Power Nuts Oats or Chocolate Oats','ABC Juice or Ragi Latte','Sprouts Salad']},
 {n:'Protein Meal',p:4499,c:'paneer',m:['Paneer Veg Salad','Peanut Smoothie Oatmeal','Chocolate Smoothie Shake']}];
+const faqAccordionList=$("#faq-list");
+if(faqAccordionList){
+ let faqTransitionId=0,faqClosing=Promise.resolve();
+ const closeFaqItem=item=>{
+  const button=item.querySelector(".faq-question"),answer=item.querySelector(".faq-answer");
+  button.setAttribute("aria-expanded","false");
+  if(calm){answer.hidden=true;item.classList.remove("is-open");return Promise.resolve()}
+  const height=answer.getBoundingClientRect().height;
+  return answer.animate([{height:height+"px",opacity:1},{height:"0px",opacity:0}],{duration:260,easing:"ease-in-out"}).finished.then(()=>{
+   if(button.getAttribute("aria-expanded")==="false"){answer.hidden=true;item.classList.remove("is-open")}
+  });
+ };
+ const openFaqItem=item=>{
+  const button=item.querySelector(".faq-question"),answer=item.querySelector(".faq-answer");
+  answer.hidden=false;item.classList.add("is-open");button.setAttribute("aria-expanded","true");
+  if(!calm)answer.animate([{height:"0px",opacity:0},{height:answer.scrollHeight+"px",opacity:1}],{duration:260,easing:"ease-out"});
+ };
+ faqAccordionList.addEventListener("click",async event=>{
+  const button=event.target.closest(".faq-question");
+  if(!button||!faqAccordionList.contains(button))return;
+  const item=button.closest(".faq-item"),requestId=++faqTransitionId;
+  if(button.getAttribute("aria-expanded")==="true"){faqClosing=closeFaqItem(item);await faqClosing;return}
+  await faqClosing;
+  if(requestId!==faqTransitionId)return;
+  const openButton=faqAccordionList.querySelector('.faq-question[aria-expanded="true"]');
+  if(openButton){faqClosing=closeFaqItem(openButton.closest(".faq-item"));await faqClosing;if(requestId!==faqTransitionId)return}
+  openFaqItem(item);
+ });
+}
 
 /* ---- 3D dishes ---- */
 let make=null,R=null;
 try{
 if(!$('#stage').closest('.hero-compat').hidden){
-const T=THREE;
+const T=globalThis.THREE;
+if(!T||!$('#stage'))return;
 const M=(c,r=.5,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:r,side:T.DoubleSide},o));
 const add=(p,g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;p.add(o);return o};
 const lathe=a=>new T.LatheGeometry(a.map(v=>new T.Vector2(v[0],v[1])),64);

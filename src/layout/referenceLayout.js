@@ -3,7 +3,7 @@ import biteImageUrl from "../../assets/optimized/7-bite-banner.webp";
 import contactImageUrl from "../../assets/optimized/img-2.webp";
 import { heroMeals } from "../data/heroMeals.js";
 
-export function withReferenceLayout(markup) {
+export function withReferenceLayout(markup, route = "home") {
   const createRouteHero = ({
     eyebrow,
     title,
@@ -226,27 +226,35 @@ export function withReferenceLayout(markup) {
     /<section id="(home|why|menu|track|seven|faq|join)"([^>]*)>/g,
     (match, routeName, attributes) => {
       const classAttribute = attributes.match(/class="([^"]*)"/);
+      const initialActive = route === "home"
+        ? routeName === "home"
+        : routeName === route;
       if (classAttribute) {
         attributes = attributes.replace(
           classAttribute[0],
-          `class="spa-section ${classAttribute[1]}"`
+          `class="spa-section ${classAttribute[1]}${initialActive ? " spa-active" : ""}"`
         );
       } else {
-        attributes += ' class="spa-section"';
+        attributes += ` class="spa-section${initialActive ? " spa-active" : ""}"`;
       }
       return `<section data-spa-section="${routeName}" id="${routeName}"${attributes}>`;
     }
   );
 
+  const activeRoute = route === "home" ? "home" : route;
+  const navLink = (routeName, label, extraClass = "") => {
+    const isActive = activeRoute === routeName;
+    return `<a class="nav-link${extraClass ? ` ${extraClass}` : ""}${isActive ? " active" : ""}" href="#${routeName}"${isActive ? ' aria-current="page"' : ""}>${label}</a>`;
+  };
   const header = `<header class="site-header"><nav class="wrap nav-shell">
     <a class="brand" href="#home" aria-label="Jog & Eat home"><img src="${logoUrl}" alt="Jog & Eat"></a>
     <div class="nav-links" id="site-navigation">
-      <a class="nav-link active" href="#home" aria-current="page">Home</a>
-      <a class="nav-link" href="#why">Why Us</a>
-      <a class="nav-link" href="#menu">Menu</a>
-      <a class="nav-link" href="#track">Tracker</a>
-      <a class="nav-link seven-link" href="#seven">7 Bite <span>Coming Soon</span></a>
-      <a class="nav-link faq-nav-link" href="#faq">FAQ</a>
+      ${navLink("home", "Home")}
+      ${navLink("why", "Why Us")}
+      ${navLink("menu", "Menu")}
+      ${navLink("track", "Tracker")}
+      ${navLink("seven", '7 Bite <span>Coming Soon</span>', "seven-link")}
+      ${navLink("faq", "FAQ", "faq-nav-link")}
       <a class="enquire-button mobile-enquire" href="#join"><span aria-hidden="true">➤</span> Enquire</a>
     </div>
     <a class="enquire-button desktop-enquire" href="#join"><span aria-hidden="true">➤</span> Enquire</a>
@@ -264,7 +272,7 @@ export function withReferenceLayout(markup) {
         <h3>Eat healthy, stay fit.</h3>
         <p>Healthy breakfast subscription for busy professionals, athletes and fitness lovers in Bangalore.</p>
       </div>
-      <div class="footer-column"><h4>Quick Links</h4><a href="#home">Home</a><a href="#why">Why Us</a><a href="#menu">Menu</a><a href="#track">Tracker</a><a href="#seven">7 Bite <em>(Coming Soon)</em></a><a href="#faq">FAQ</a><a href="#join">Enquire</a></div>
+      <div class="footer-column"><h4>Quick Links</h4><a href="#home">Home</a><a href="#why">Why Us</a><a href="#menu">Menu</a><a href="#track">Tracker</a><a href="#seven">7 Bite <em>(Coming Soon)</em></a><a href="#faq">FAQ</a><a href="#join">Contact Us</a></div>
       <div class="footer-column menu-column"><h4>Our Menu</h4><a href="#menu">Oats &amp; Toasts</a><a href="#menu">Smoothies</a><a href="#menu">Juices</a><a href="#menu">Salads</a></div>
       <div class="footer-column contact-column"><h4>Get in Touch</h4><p><span>●</span> Bangalore, Karnataka</p><h4 class="follow-title">Follow Us</h4><div class="social-links">
         <a class="instagram-link" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><defs><linearGradient id="instagram-gradient" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd600"/><stop offset=".36" stop-color="#ff7a00"/><stop offset=".65" stop-color="#ff0169"/><stop offset="1" stop-color="#d300c5"/></linearGradient></defs><path fill="url(#instagram-gradient)" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4c0 3.2-2.6 5.8-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg></a>
@@ -274,7 +282,8 @@ export function withReferenceLayout(markup) {
     <div class="wrap footer-bottom"><p>© 2026 Jog &amp; Eat. All rights reserved.</p><div><a href="#privacy-policy">Privacy Policy</a><span>|</span><a href="#terms-and-conditions">Terms &amp; Conditions</a></div></div>
   </footer>`;
 
-  return markup
+  let result = markup
     .replace(/<header>[\s\S]*?<\/header>/, header)
     .replace(/<footer class="fl">[\s\S]*?<\/footer>/, footer);
+  return result;
 }

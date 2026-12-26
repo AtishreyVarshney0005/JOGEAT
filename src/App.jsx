@@ -514,5 +514,5 @@ export default function App() {
 
   const isLegalRoute = route === "privacy" || route === "terms";
   const markup = isLegalRoute ? getLegalPageMarkup(route) : pageMarkup;
-  return <div dangerouslySetInnerHTML={{ __html: withReferenceLayout(markup) }} />;
+  return <div dangerouslySetInnerHTML={{ __html: withReferenceLayout(markup, route) }} />;
 }
